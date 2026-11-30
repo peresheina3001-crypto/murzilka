@@ -664,7 +664,7 @@ section{position:relative}
       </div>
       <aside class="total" id="sumBox" aria-live="polite">
         <div class="lbl">Ориентир по цене</div>
-        <div class="sum" id="sum">$0</div>
+        <div class="sum" id="sum">от $150</div>
         <div class="note" id="pnote">Выберите сферу, и я подскажу формат</div>
         <ul id="sumList"></ul>
         <a class="btn btn-light" id="send" href="https://wa.me/995555546937"><span><svg><use href="#wa"/></svg>Обсудить в WhatsApp</span></a>
@@ -795,7 +795,7 @@ section{position:relative}
 </section>
 </main>
 
-<a class="mprice" id="mprice" href="#sumBox">Ориентир: <b id="mpriceN">$0</b> · итог ↓</a>
+<a class="mprice" id="mprice" href="#sumBox">Ориентир: <b id="mpriceN">от $150</b> · итог ↓</a>
 <div class="mbar" id="mbar">
   <a class="btn btn-main" href="https://wa.me/995555546937"><span><svg><use href="#wa"/></svg>WhatsApp</span></a>
   <a class="btn btn-ghost" href="https://t.me/murzilka_studio"><span><svg><use href="#tg"/></svg>Telegram</span></a>
@@ -870,7 +870,8 @@ function build(){
  $('#s2').classList.toggle('wait',!st.sph);$('#s3').classList.toggle('wait',!st.fmt);
  render();
 }
-function animSum(to){const from=shown;shown=to;if(RM){$('#sum').textContent='$'+to;return}
+const FROM="от $"+Math.min(...Object.values(PRICE.fmt))+"";
+function animSum(to){const from=shown;shown=to;if(!to){$('#sum').textContent=FROM;$('#mpriceN').textContent=FROM;return}if(RM){$('#sum').textContent='$'+to;$('#mpriceN').textContent='$'+to;return}
  const o={v:from};gsap.to(o,{v:to,duration:.8,ease:'power3.out',onUpdate:()=>{$('#sum').textContent='$'+Math.round(o.v)}});$('#mpriceN').textContent='$'+to;
  gsap.fromTo('#sum',{scale:1.06},{scale:1,duration:.5,ease:'back.out(3)'})}
 function render(){
