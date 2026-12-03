@@ -87,6 +87,9 @@ button{font:inherit;color:inherit;cursor:pointer}
 .nav ul a{display:block;padding:10px 14px;border-radius:999px;text-decoration:none;font-size:15px;transition:background .2s}
 .nav ul a:hover{background:rgba(122,16,39,.08)}
 .nav .btn{min-height:44px;padding:0 20px;font-size:15px}
+.nav .btn-ic{width:44px;padding:0}
+.btn-ic svg{transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+@media(hover:hover){.btn-ic:hover svg{transform:translate(1px,-1px) rotate(-12deg) scale(1.08)}}
 .burger{display:none;width:44px;height:44px;border-radius:50%;border:0;background:var(--ink);color:#fff;place-items:center}
 .burger i{display:block;width:16px;height:1.5px;background:currentColor;box-shadow:0 -5px 0 currentColor,0 5px 0 currentColor}
 .menu{position:fixed;inset:0;z-index:49;background:var(--deep);color:#fff;display:flex;flex-direction:column;justify-content:flex-end;padding:110px var(--pad) 40px;clip-path:inset(0 0 100% 0);transition:clip-path .7s cubic-bezier(.7,0,.2,1);visibility:hidden}
@@ -578,7 +581,7 @@ section{position:relative}
     <li><a href="#works">Работы</a></li>
     <li><a href="#process">Как работаю</a></li>
   </ul>
-  <div class="nr"><span class="langs"><a class="on" href="index.html" hreflang="ru" lang="ru">RU</a><a href="en.html" hreflang="en" lang="en">EN</a><a href="ka.html" hreflang="ka" lang="ka">KA</a></span><a class="btn btn-main" href="https://wa.me/995555546937"><span><svg><use href="#wa"/></svg>Написать</span></a>
+  <div class="nr"><span class="langs"><a class="on" href="index.html" hreflang="ru" lang="ru">RU</a><a href="en.html" hreflang="en" lang="en">EN</a><a href="ka.html" hreflang="ka" lang="ka">KA</a></span><a class="btn btn-main btn-ic" href="https://wa.me/995555546937" aria-label="WhatsApp" title="WhatsApp"><span><svg><use href="#wa"/></svg></span></a><a class="btn btn-main btn-ic" href="https://t.me/murzilka_web_design" aria-label="Telegram" title="Telegram"><span><svg><use href="#tg"/></svg></span></a>
   <button class="burger" id="burger" aria-label="Меню" aria-expanded="false"><i></i></button></div>
 </nav>
 <div class="menu" id="menu">
